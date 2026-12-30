@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Chess Puzzles</title>
+    <link rel="icon" href="icon.svg" />
+  </head>
+  <body>
+    <main>
+      <div id="board" role="group" aria-label="Chess board"></div>
+      <section class="panel">
+        <h1>Chess Puzzles</h1>
+        <p id="status" role="status">Loading puzzles…</p>
+        <p id="details"></p>
+        <div class="actions">
+          <button id="hint" disabled>Hint</button>
+          <button id="solution" disabled>Solution</button>
+          <button id="next">Skip</button>
+        </div>
+        <dl>
+          <div><dt>Rating</dt><dd id="rating"></dd></div>
+          <div><dt>Streak</dt><dd id="streak"></dd></div>
+          <div><dt>Solved</dt><dd id="solved"></dd></div>
+        </dl>
+        <p id="source"></p>
+      </section>
+    </main>
+    <dialog id="promotion" aria-label="Choose a promotion piece">
+      <div id="choices"></div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

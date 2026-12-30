@@ -1,0 +1,35 @@
+# Builds the puzzle files once per run. The download is cached for a month.
+name: Puzzles
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  puzzles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: month
+        run: echo "value=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: public/puzzles
+          key: puzzles-${{ steps.month.outputs.value }}-${{ hashFiles('scripts/*puzzle*.mjs') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          command -v zstd || (sudo apt-get update && sudo apt-get install -y zstd)
+          npm ci
+          npm run puzzles
+      - uses: actions/upload-artifact@v7
+        with:
+          name: puzzles
+          path: public/puzzles
+          retention-days: 3

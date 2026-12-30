@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/puzzles/
+src-tauri/target/
+src-tauri/gen/
+*.keystore
+*.jks
+.DS_Store
