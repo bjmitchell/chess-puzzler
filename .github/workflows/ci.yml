@@ -94,7 +94,17 @@ jobs:
       - run: npm ci
       - run: npm run tauri -- android init --ci
       - run: npm run tauri -- icon public/icon.svg
-      - run: npm run tauri -- android build --debug --apk --target aarch64
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('src-tauri/gen/android/**/*.gradle.kts', 'src-tauri/gen/android/gradle/wrapper/*.properties') }}
+          restore-keys: gradle-
+      - name: Build the test APK (retries once, as Maven Central sometimes limits requests)
+        run: |
+          build() { npm run tauri -- android build --debug --apk --target aarch64; }
+          build || { sleep 90; build; }
       - uses: actions/upload-artifact@v7
         with:
           name: android-test-apk

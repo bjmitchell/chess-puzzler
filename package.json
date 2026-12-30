@@ -22,5 +22,6 @@
     "@tauri-apps/cli": "^2.13.1",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
-  }
+  },
+  "license": "MIT"
 }
